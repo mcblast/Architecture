@@ -3,7 +3,7 @@
 **Prepared for:** external architecture / career-positioning review  
 **Prepared by:** Kal Ninov  
 **Date:** 2026-06-26  
-**Status:** Draft v0.1 — packaged from current repository docs and active PR #53
+**Status:** Draft v0.1 - packaged from current repository docs and active PR #53
 
 ---
 
@@ -189,7 +189,7 @@ sequenceDiagram
 
 ---
 
-## 6. Current PR #53 — Architecture/Security Package
+## 6. Current PR #53 - Architecture/Security Package
 
 **PR title:** `feat(lab): add org-scoped lab ownership and launch controls`  
 **Status:** Open draft PR  
@@ -267,7 +267,7 @@ That model is intentionally deferred. PR #53 does not implement source-lab cloni
 
 ---
 
-## 7. Current PR #53 — Technical Scope
+## 7. Current PR #53 - Technical Scope
 
 ### Infrastructure
 
@@ -344,7 +344,7 @@ LTI launch request
 -> redirect directly to /labland/{slug}/lab/{instructionId}/{labId}
 ```
 
-### Issue #57 — Split lab definition list scopes for authoring and launch flows
+### Issue #57 - Split lab definition list scopes for authoring and launch flows
 
 PR #53 introduces an important distinction:
 
@@ -375,7 +375,7 @@ GET /api/orgs/:slug/labs/definition/manage
 GET /api/orgs/:slug/labs/definition/launchable
 ```
 
-### Issue #58 — Model LTI learner access separately from org membership
+### Issue #58 - Model LTI learner access separately from org membership
 
 PR #53 currently enrolls bound-course LTI learners as normal `member` users in the bound Ed/Ready org because the existing labland/session path expects org membership.
 
@@ -396,7 +396,7 @@ lti_context_member
 
 ## 9. Documents / Artifacts Produced So Far
 
-These are the most relevant artifacts to show for review.
+These are the documents I have produced so far.
 
 ### Current documentation / orientation work
 
@@ -415,9 +415,9 @@ These are the most relevant artifacts to show for review.
 
 ### Current PR #53 design artifacts
 
-- PR #53 description/body — architecture summary, security model, decisions, non-goals, validation checklist.
-- `docs/03 - Architecture/Save Version Authorization Model.md` — Save Version authorization design.
-- Migration files `0022` through `0025` — ownership/version/LTI binding/deep-link state model.
+- PR #53 description/body - architecture summary, security model, decisions, non-goals, validation checklist.
+- `docs/03 - Architecture/Save Version Authorization Model.md` - Save Version authorization design.
+- Migration files `0022` through `0025` - ownership/version/LTI binding/deep-link state model.
 - Route/helper tests for security-sensitive read/write/launch modes.
 
 ---
@@ -430,17 +430,16 @@ Current honest status:
 
 - The Ed/Ready platform architecture and PR #53 provide a plausible host platform for a future educational RAG/security lab.
 - The RAG lab itself still needs its own reviewable blueprint.
-- I should not represent the RAG lab as implemented in Ed/Ready unless/until it exists as repo docs, lab definition/instruction content, or a PR.
 
-Recommended next RAG blueprint sections:
+Planned RAG blueprint sections:
 
-1. Learning objective — what the learner should understand after completing the lab.
-2. Threat model — what RAG failure mode is being demonstrated.
-3. Lab environment — services/containers/data needed.
-4. Learner tasks — steps, prompts, exploit/defense workflow.
-5. Deliverables — questions/answers/evidence collected by the platform.
-6. Safety boundaries — synthetic data, no real secrets, no live target abuse.
-7. Integration path — how the lab becomes an Ed/Ready lab definition/instruction/version.
+1. Learning objective - what the learner should understand after completing the lab.
+2. Threat model - what RAG failure mode is being demonstrated.
+3. Lab environment - services/containers/data needed.
+4. Learner tasks - steps, prompts, exploit/defense workflow.
+5. Deliverables - questions/answers/evidence collected by the platform.
+6. Safety boundaries - synthetic data, no real secrets, no live target abuse.
+7. Integration path - how the lab becomes an Ed/Ready lab definition/instruction/version.
 
 ---
 
@@ -456,7 +455,6 @@ These are the questions I want comments on.
 4. Is `creator` as an org-level role reasonable for the MVP, or should it become a lab-specific assignment sooner?
 5. Are the deferred issues (#56, #57, #58) the right boundaries to split out of PR #53?
 6. Are there security or tenancy risks I am missing in public lab adoption, LTI context binding, or launch/session flow?
-7. Does the documentation package make the system easier to onboard into, or is it still too scattered?
 
 ### Career / title-positioning review
 
@@ -464,69 +462,3 @@ These are the questions I want comments on.
 2. Is **Architecture Associate** too broad, or is it accurate if framed as platform/lab architecture support?
 3. Would **Platform Architecture Associate**, **Security Lab Platform Associate**, or **Cloud Lab Platform Associate** be a stronger signal?
 4. What title would best communicate: documentation, system mapping, authorization design, lab platform work, and current PR contribution?
-
----
-
-## 12. Suggested Title Options
-
-Ranked from safest to strongest:
-
-1. **Technical Documentation & Platform Architecture Contributor**
-   - Safest and most literal.
-   - Strong for documentation/onboarding/system-map work.
-
-2. **Platform Architecture Associate**
-   - Good balance.
-   - Signals architecture contribution without claiming senior architecture ownership.
-
-3. **Security Lab Platform Architecture Associate**
-   - Most specific to the work.
-   - Strong if the team is comfortable with a longer title.
-
-4. **Associate Systems Architect — Lab Platform**
-   - Strongest signal.
-   - Needs caution because “Architect” can sound heavier than the current responsibility level unless the team explicitly endorses it.
-
-My current recommendation:
-
-> **Platform Architecture Associate**
-
-Alternative if they want the cybersecurity education angle visible:
-
-> **Security Lab Platform Architecture Associate**
-
----
-
-## 13. Short Message To Send With This Packet
-
-> I packaged the current repo work into a short architecture review packet. It includes the current system overview, lab session flow, docs/artifacts produced so far, the active PR #53 architecture/security model, known follow-up issues, and the specific review questions I want feedback on.  
->  
-> The RAG lab itself is still a separate design track, so I did not present it as implemented. I framed it as a proposed future lab that would need its own blueprint.  
->  
-> Main things I want your comments on: whether the architecture/security direction is credible, whether the PR boundaries make sense, and what title/positioning best matches the work without overstating it.
-
----
-
-## 14. Source Paths Checked
-
-Repository: `hksomeJack/Ed-Ready`
-
-Main docs reviewed:
-
-- `docs/README.md`
-- `docs/documentation-inventory.md`
-- `docs/01 - Main/016 - Lab Session Flow.md`
-- `lab_platform/docs/CODEMAPS/architecture.md`
-- `lab_platform/docs/CODEMAPS/backend.md`
-- `lab_platform/docs/CODEMAPS/data.md`
-
-PR reviewed:
-
-- PR #53 — `feat(lab): add org-scoped lab ownership and launch controls`
-- PR file list, including `docs/03 - Architecture/Save Version Authorization Model.md`
-
-Related follow-up issues reviewed:
-
-- #56 — Move LTI public lab adoption into backend launch flow
-- #57 — Split lab definition list scopes for authoring and launch flows
-- #58 — Model LTI learner access separately from org membership
